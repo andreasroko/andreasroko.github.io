@@ -21,6 +21,14 @@ export const projects: Project[] = [
     status: 'experimental'
   },
   {
+    id: 'heritage',
+    title: '3D Heritage Collection',
+    description: 'Interactive 3D models of landmarks and historic artifacts that I reconstruct with photogrammetry. Rotate, zoom and view them in AR, with the history of each piece alongside.',
+    technologies: ['Photogrammetry', 'Agisoft Metashape', 'glTF', 'model-viewer', 'Next.js'],
+    demoUrl: '/projects/heritage',
+    status: 'active'
+  },
+  {
     id: 'trail-trophy',
     title: 'Trail Trophy',
     description: 'Turns a GPX hike into an interactive 3D miniature terrain diorama, with a glowing trail, summit markers, map and topo themes, real elevation data, an elevation profile and PNG snapshots. No API keys needed.',

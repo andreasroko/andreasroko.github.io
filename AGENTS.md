@@ -41,13 +41,18 @@ src/
     resume/page.tsx          Vertical timeline; experience data is inline in this file (metadata in resume/layout.tsx)
     projects/page.tsx        Grid of ProjectCards from src/data/projects.ts
     projects/huntory-app/page.jsx   Large (~1600 line) standalone interactive phone-prototype demo (JSX, not TSX)
+    projects/heritage/page.tsx      3D Heritage Collection gallery (models from src/data/heritage.ts)
+    projects/heritage/[id]/page.tsx One page per 3D model (generateStaticParams, dynamicParams = false)
     contact/page.tsx         Contact links (email constant at the top; LinkedIn/GitHub URLs come from site.ts; empty ones are hidden)
     icon.jpg, apple-icon.jpg Square portrait icons (favicon.ico covers 16/32px; Google needs >=48px)
   components/
     Header.tsx               Top-right text nav on every page; off the home page it also shows the portrait + current page title
     Footer.tsx               Copyright + photo location; hidden on paths listed in `hiddenPaths`
     ProjectCard.tsx          Card for one Project
+    ModelViewer.tsx          Client wrapper for Google's <model-viewer> web component (loaded once from its CDN)
   data/projects.ts           `Project` interface + `projects` array (source of truth for the Projects page)
+  data/heritage.ts           `HeritageModel` interface + `heritageModels` array + gallery intro text
+  model-viewer.d.ts          JSX typing for <model-viewer>
   data/site.ts               SITE_URL/NAME/TITLE/DESCRIPTION, JOB_TITLE, profile URLs, SITE_PAGES (sitemap), pageMetadata() helper
   declarations.d.ts          Module shim for react-vertical-timeline-component
 public/                      Static assets (portrait.webp, lakeBackground.webp, og-image.jpg, kevin-icon.svg, huntory-mockup.svg, .nojekyll)
@@ -78,6 +83,8 @@ Path alias `@/*` → `src/*` is configured, though existing code uses relative i
 ## Common tasks
 
 **Add a project:** append an entry to `projects` in `src/data/projects.ts`. Put its image in `public/` and reference it as `/filename.png`. If it has an in-site demo, create `src/app/projects/<id>/page.tsx` and set `demoUrl: '/projects/<id>'`. If the demo is full-screen, add its path to `hiddenPaths` in `src/components/Footer.tsx`.
+
+**Add a 3D heritage model:** convert the photogrammetry OBJ (`npx -y obj2gltf@3 -i model.obj -o raw.glb`), compress it (`npx -y @gltf-transform/cli optimize raw.glb public/models/<id>.glb --compress draco --texture-compress webp --texture-size 4096`, aim for a few MB at most), then add an entry to `heritageModels` in `src/data/heritage.ts`. Agisoft Metashape exports are Z-up, so set `orientation: '0deg 90deg 0deg'`. The page and sitemap entry are generated from that list.
 
 **Edit resume entries:** edit the `experiences` array in `src/app/resume/page.tsx` (chronological order; it is reversed for display).
 
