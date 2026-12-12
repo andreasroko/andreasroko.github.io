@@ -82,7 +82,7 @@ Path alias `@/*` → `src/*` is configured, though existing code uses relative i
 
 ## Common tasks
 
-**Add a project:** append an entry to `projects` in `src/data/projects.ts`. Put its image in `public/` and reference it as `/filename.png`. If it has an in-site demo, create `src/app/projects/<id>/page.tsx` and set `demoUrl: '/projects/<id>'`. If the demo is full-screen, add its path to `hiddenPaths` in `src/components/Footer.tsx`.
+**Add a project:** append an entry to `projects` in `src/data/projects.ts`. Cards are text only (no image); set `linkLabel` for the button text (defaults to "Open project"). If it has an in-site demo, create `src/app/projects/<id>/page.tsx` and set `demoUrl: '/projects/<id>'`. If the demo is full-screen, add its path to `hiddenPaths` in `src/components/Footer.tsx`.
 
 **Add a 3D heritage model:** convert the photogrammetry OBJ (`npx -y obj2gltf@3 -i model.obj -o raw.glb`), compress it (`npx -y @gltf-transform/cli optimize raw.glb public/models/<id>.glb --compress draco --texture-compress webp --texture-size 4096`, aim for a few MB at most), then add an entry to `heritageModels` in `src/data/heritage.ts`. Agisoft Metashape exports are Z-up, so set `orientation: '0deg 90deg 0deg'`. The page and sitemap entry are generated from that list.
 

@@ -5,7 +5,7 @@ export interface Project {
   technologies: string[];
   repoUrl?: string;
   demoUrl?: string;
-  image?: string; // path under public
+  linkLabel?: string; // text of the demoUrl button, e.g. 'Try the prototype'; defaults to 'Open project'
   status?: 'active' | 'completed' | 'experimental';
 }
 
@@ -17,7 +17,7 @@ export const projects: Project[] = [
     technologies: ['React', 'Next.js', 'Tailwind CSS', 'HCI', 'Research'],
     repoUrl: undefined,
     demoUrl: '/projects/huntory-app',
-    image: '/huntory-mockup.svg',
+    linkLabel: 'Try the prototype',
     status: 'experimental'
   },
   {
@@ -26,6 +26,7 @@ export const projects: Project[] = [
     description: 'Interactive 3D models of landmarks and historic artifacts that I reconstruct with photogrammetry. Rotate, zoom and view them in AR, with the history of each piece alongside.',
     technologies: ['Photogrammetry', 'Agisoft Metashape', 'glTF', 'model-viewer', 'Next.js'],
     demoUrl: '/projects/heritage',
+    linkLabel: 'Explore the models',
     status: 'active'
   },
   {
@@ -35,6 +36,7 @@ export const projects: Project[] = [
     technologies: ['React', 'three.js', 'React Three Fiber', 'Vite', 'Tailwind CSS'],
     repoUrl: 'https://github.com/andreasroko/trail-trophy',
     demoUrl: 'https://andreasroko.github.io/trail-trophy/',
+    linkLabel: 'Open the app',
     status: 'active'
   }
 ];

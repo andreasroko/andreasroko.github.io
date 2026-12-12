@@ -39,13 +39,13 @@ export default async function HeritageModelPage({ params }: Props) {
   }).filter((entry): entry is [string, string] => !!entry[1]);
 
   return (
-    <main className="w-full max-w-6xl px-4 text-white">
+    <main className="w-full max-w-screen-2xl px-4 sm:px-8 text-white">
       <div className="max-h-[calc(100dvh-9rem)] overflow-y-auto w-full py-2">
         <Link href="/projects/heritage" className="inline-flex items-center gap-1.5 text-xs tracking-widest text-white/70 hover:text-white transition-colors">
           <ArrowLeft size={14} aria-hidden /> 3D HERITAGE COLLECTION
         </Link>
 
-        <div className="grid gap-6 md:gap-8 md:grid-cols-[1.6fr_1fr] mt-4">
+        <div className="grid gap-6 md:gap-8 md:grid-cols-[1.8fr_1fr] mt-4">
           <div>
             <ModelViewer
               src={model.file}
